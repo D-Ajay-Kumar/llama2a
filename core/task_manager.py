@@ -293,7 +293,16 @@ class TaskManager:
         ]
     
     def get_failed_tasks(self) -> List[Task]:
-        """Get all failed tasks that can be retried."""
+        """Get all failed tasks (including those that exhausted retries)."""
+        if not self.current_checklist:
+            return []
+        return [
+            t for t in self.current_checklist.tasks
+            if t.status == TaskStatus.FAILED
+        ]
+    
+    def get_retryable_failed_tasks(self) -> List[Task]:
+        """Get failed tasks that can still be retried."""
         if not self.current_checklist:
             return []
         return [
