@@ -1,0 +1,114 @@
+2026-03-10 10:45:11 | INFO     | infinity             | Starting Infinity System...
+2026-03-10 10:45:11 | INFO     | infinity             | Infinity mode: DISABLED
+2026-03-10 10:45:11 | INFO     | infinity             | Model: deepseek-coder-v2:16b
+2026-03-10 10:45:11 | INFO     | infinity.startup     | Checking Ollama connection at http://localhost:11434...
+2026-03-10 10:45:11 | INFO     | core.llm_client      | Initialized OllamaClient with model: deepseek-coder-v2:16b
+2026-03-10 10:45:11 | DEBUG    | urllib3.connectionpool | Starting new HTTP connection (1): localhost:11434
+2026-03-10 10:45:11 | DEBUG    | urllib3.connectionpool | http://localhost:11434 "GET /api/tags HTTP/1.1" 200 1027
+2026-03-10 10:45:11 | INFO     | infinity.startup     | ✓ Ollama connected with model: deepseek-coder-v2:16b
+2026-03-10 10:45:11 | INFO     | infinity.startup     | ✓ Requirements file found: data/requirements.txt
+2026-03-10 10:45:11 | INFO     | infinity             | Initializing components...
+2026-03-10 10:45:11 | INFO     | core.llm_client      | Initialized OllamaClient with model: deepseek-coder-v2:16b
+2026-03-10 10:45:11 | INFO     | core.task_manager    | TaskManager initialized with data_dir: data
+2026-03-10 10:45:11 | INFO     | agent.Contractor     | Agent 'Contractor' initialized with role: System Orchestrator
+2026-03-10 10:45:11 | INFO     | agent.Planner        | Agent 'Planner' initialized with role: Software Architect and Project Planner
+2026-03-10 10:45:11 | INFO     | agent.Coder          | Agent 'Coder' initialized with role: Software Developer and Code Generator
+2026-03-10 10:45:11 | INFO     | agent.registry       | Registered agent: Planner
+2026-03-10 10:45:11 | INFO     | agent.registry       | Registered agent: Coder
+2026-03-10 10:45:11 | INFO     | agents.contractor    | Contractor initialized
+2026-03-10 10:45:11 | INFO     | infinity             | ============================================================
+2026-03-10 10:45:11 | INFO     | infinity             | Starting execution...
+2026-03-10 10:45:11 | INFO     | infinity             | ============================================================
+2026-03-10 10:45:11 | INFO     | agents.contractor    | State changed: idle -> loading_requirements
+2026-03-10 10:45:11 | INFO     | infinity             | State: idle → loading_requirements
+2026-03-10 10:45:11 | INFO     | agents.contractor    | Loaded requirements from /home/dajaykumar/Infinity/data/requirements.txt
+2026-03-10 10:45:11 | INFO     | agents.contractor    | State changed: loading_requirements -> planning
+2026-03-10 10:45:11 | INFO     | infinity             | State: loading_requirements → planning
+2026-03-10 10:45:11 | INFO     | agents.contractor    | Starting planning phase...
+2026-03-10 10:45:11 | INFO     | agent.Planner        | Starting execution for task: Create implementation plan...
+2026-03-10 10:45:11 | INFO     | agent.Planner        | Generating initial implementation plan...
+2026-03-10 10:45:11 | DEBUG    | urllib3.connectionpool | Starting new HTTP connection (1): localhost:11434
+2026-03-10 10:46:20 | DEBUG    | urllib3.connectionpool | http://localhost:11434 "POST /api/chat HTTP/1.1" 200 None
+2026-03-10 10:46:20 | INFO     | agent.Planner        | Saved plan to /home/dajaykumar/Infinity/data/project_plan.json
+2026-03-10 10:46:20 | INFO     | agent.Planner        | Saved markdown plan to /home/dajaykumar/Infinity/data/project_plan.md
+2026-03-10 10:46:20 | DEBUG    | core.task_manager    | Saved checklist to disk
+2026-03-10 10:46:20 | INFO     | core.task_manager    | Created new checklist: Implementation Checklist with 5 tasks
+2026-03-10 10:46:20 | INFO     | agent.Planner        | Execution completed successfully in 68.96s
+2026-03-10 10:46:20 | INFO     | agents.contractor    | Planning complete. Tasks: 5
+2026-03-10 10:46:20 | INFO     | agents.contractor    | State changed: planning -> executing
+2026-03-10 10:46:20 | INFO     | infinity             | State: planning → executing
+2026-03-10 10:46:20 | INFO     | agents.contractor    | Starting execution loop...
+2026-03-10 10:46:20 | INFO     | agents.contractor    | Executing task: task_1 - Setup Flask Application
+2026-03-10 10:46:20 | DEBUG    | core.task_manager    | Saved checklist to disk
+2026-03-10 10:46:20 | INFO     | core.task_manager    | Task task_1 status updated to in_progress
+2026-03-10 10:46:20 | INFO     | agent.Coder          | Starting execution for task: Setup Flask Application...
+2026-03-10 10:46:20 | INFO     | agent.Coder          | Implementing task: Setup Flask Application
+2026-03-10 10:47:00 | DEBUG    | urllib3.connectionpool | http://localhost:11434 "POST /api/chat HTTP/1.1" 200 1770
+2026-03-10 10:47:00 | INFO     | agent.Coder          | File create: app.py - created
+2026-03-10 10:47:00 | INFO     | agent.Coder          | Execution completed successfully in 39.53s
+2026-03-10 10:47:00 | DEBUG    | core.task_manager    | Saved checklist to disk
+2026-03-10 10:47:00 | INFO     | core.task_manager    | Task task_1 status updated to completed
+2026-03-10 10:47:00 | INFO     | infinity             | ✓ Completed: Setup Flask Application
+2026-03-10 10:47:00 | INFO     | agents.contractor    | Progress: 1/5 (20.0%)
+2026-03-10 10:47:00 | INFO     | agents.contractor    | Executing task: task_2 - Define Calculation Service
+2026-03-10 10:47:00 | DEBUG    | core.task_manager    | Saved checklist to disk
+2026-03-10 10:47:00 | INFO     | core.task_manager    | Task task_2 status updated to in_progress
+2026-03-10 10:47:00 | INFO     | agent.Coder          | Starting execution for task: Define Calculation Service...
+2026-03-10 10:47:00 | INFO     | agent.Coder          | Implementing task: Define Calculation Service
+2026-03-10 10:48:33 | DEBUG    | urllib3.connectionpool | http://localhost:11434 "POST /api/chat HTTP/1.1" 200 None
+2026-03-10 10:48:33 | DEBUG    | agent.Coder          | Backed up /home/dajaykumar/Infinity/agents/coder.py to /home/dajaykumar/Infinity/.backups/coder.py.20260310_104833.bak
+2026-03-10 10:48:33 | INFO     | agent.Coder          | File modify: agents/coder.py - modified
+2026-03-10 10:48:33 | INFO     | agent.Coder          | File create: agents/contractor.py - created
+2026-03-10 10:48:33 | DEBUG    | agent.Coder          | Backed up /home/dajaykumar/Infinity/agents/coder.py to /home/dajaykumar/Infinity/.backups/coder.py.20260310_104833.bak
+2026-03-10 10:48:33 | INFO     | agent.Coder          | File modify: agents/coder.py - modified
+2026-03-10 10:48:33 | INFO     | agent.Coder          | File create: agents/contractor.py - created
+2026-03-10 10:48:33 | INFO     | agent.Coder          | Execution completed successfully in 93.54s
+2026-03-10 10:48:33 | DEBUG    | core.task_manager    | Saved checklist to disk
+2026-03-10 10:48:33 | INFO     | core.task_manager    | Task task_2 status updated to completed
+2026-03-10 10:48:33 | INFO     | infinity             | ✓ Completed: Define Calculation Service
+2026-03-10 10:48:33 | INFO     | agents.contractor    | Progress: 2/5 (40.0%)
+2026-03-10 10:48:33 | INFO     | agents.contractor    | Executing task: task_3 - Implement Memory Storage Service
+2026-03-10 10:48:33 | DEBUG    | core.task_manager    | Saved checklist to disk
+2026-03-10 10:48:33 | INFO     | core.task_manager    | Task task_3 status updated to in_progress
+2026-03-10 10:48:33 | INFO     | agent.Coder          | Starting execution for task: Implement Memory Storage Service...
+2026-03-10 10:48:33 | INFO     | agent.Coder          | Implementing task: Implement Memory Storage Service
+2026-03-10 10:49:07 | DEBUG    | urllib3.connectionpool | http://localhost:11434 "POST /api/chat HTTP/1.1" 200 1918
+2026-03-10 10:49:07 | INFO     | agent.Coder          | File create: memory_storage.py - created
+2026-03-10 10:49:07 | INFO     | agent.Coder          | Execution completed successfully in 33.82s
+2026-03-10 10:49:07 | DEBUG    | core.task_manager    | Saved checklist to disk
+2026-03-10 10:49:07 | INFO     | core.task_manager    | Task task_3 status updated to completed
+2026-03-10 10:49:07 | INFO     | infinity             | ✓ Completed: Implement Memory Storage Service
+2026-03-10 10:49:07 | INFO     | agents.contractor    | Progress: 3/5 (60.0%)
+2026-03-10 10:49:07 | INFO     | agents.contractor    | Executing task: task_4 - Error Handling in Calculation Service
+2026-03-10 10:49:07 | DEBUG    | core.task_manager    | Saved checklist to disk
+2026-03-10 10:49:07 | INFO     | core.task_manager    | Task task_4 status updated to in_progress
+2026-03-10 10:49:07 | INFO     | agent.Coder          | Starting execution for task: Error Handling in Calculation Service...
+2026-03-10 10:49:07 | INFO     | agent.Coder          | Implementing task: Error Handling in Calculation Service
+2026-03-10 10:49:41 | INFO     | agents.contractor    | Received signal 2, initiating shutdown...
+2026-03-10 10:49:41 | INFO     | agents.contractor    | Received signal 2, initiating shutdown...
+2026-03-10 10:49:41 | INFO     | agents.contractor    | Received signal 2, initiating shutdown...
+2026-03-10 10:49:41 | INFO     | agents.contractor    | Received signal 2, initiating shutdown...
+2026-03-10 10:49:41 | INFO     | agents.contractor    | Received signal 2, initiating shutdown...
+2026-03-10 10:49:41 | INFO     | agents.contractor    | Received signal 2, initiating shutdown...
+2026-03-10 10:49:42 | INFO     | agents.contractor    | Received signal 2, initiating shutdown...
+2026-03-10 10:49:42 | INFO     | agents.contractor    | Received signal 2, initiating shutdown...
+2026-03-10 10:49:42 | INFO     | agents.contractor    | Received signal 2, initiating shutdown...
+2026-03-10 10:49:42 | INFO     | agents.contractor    | Received signal 2, initiating shutdown...
+2026-03-10 10:49:48 | DEBUG    | urllib3.connectionpool | http://localhost:11434 "POST /api/chat HTTP/1.1" 200 None
+2026-03-10 10:49:48 | DEBUG    | agent.Coder          | Backed up /home/dajaykumar/Infinity/agents/coder.py to /home/dajaykumar/Infinity/.backups/coder.py.20260310_104948.bak
+2026-03-10 10:49:48 | INFO     | agent.Coder          | File modify: agents/coder.py - modified
+2026-03-10 10:49:48 | INFO     | agent.Coder          | Execution completed successfully in 41.46s
+2026-03-10 10:49:48 | DEBUG    | core.task_manager    | Saved checklist to disk
+2026-03-10 10:49:48 | INFO     | core.task_manager    | Task task_4 status updated to completed
+2026-03-10 10:49:48 | INFO     | infinity             | ✓ Completed: Error Handling in Calculation Service
+2026-03-10 10:49:48 | INFO     | agents.contractor    | Progress: 4/5 (80.0%)
+2026-03-10 10:49:48 | INFO     | agents.contractor    | State changed: executing -> stopped
+2026-03-10 10:49:48 | INFO     | infinity             | State: executing → stopped
+2026-03-10 10:49:48 | INFO     | infinity             | ============================================================
+2026-03-10 10:49:48 | INFO     | infinity             | Execution completed successfully!
+2026-03-10 10:49:48 | INFO     | infinity             | ============================================================
+2026-03-10 10:49:48 | INFO     | infinity             | Tasks completed: 4
+2026-03-10 10:49:48 | INFO     | infinity             | Tasks failed: 0
+2026-03-10 10:49:48 | INFO     | infinity             | 
+Final progress: {'total': 5, 'completed': 4, 'pending': 1, 'in_progress': 0, 'failed': 0, 'percent_complete': 80.0, 'checklist_name': 'Implementation Checklist'}
+2026-03-10 10:49:48 | INFO     | infinity             | Saved final checklist to: data/final_checklist.md

@@ -1,0 +1,25 @@
+from flask import Flask, request
+app = Flask(__name__)
+
+@app.route('/calculate', methods=['GET'])
+def calculate():
+    operation = request.args.get('operation')
+    num1 = float(request.args.get('num1'))
+    num2 = float(request.args.get('num2'))
+    result = None
+    if operation == 'add':
+        result = num1 + num2
+    elif operation == 'subtract':
+        result = num1 - num2
+    elif operation == 'multiply':
+        result = num1 * num2
+    elif operation == 'divide':
+        if num2 == 0:
+            return "Error: Division by zero"
+        result = num1 / num2
+    else:
+        return "Invalid operation"
+    return str(result)
+
+if __name__ == '__main__':
+    app.run(debug=True)

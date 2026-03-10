@@ -1,0 +1,36 @@
+## Project: Calculator API
+
+Build a simple REST API calculator service with the following features:
+
+### Core Features
+1. Basic arithmetic operations (add, subtract, multiply, divide)
+2. Support for decimal numbers
+3. Error handling for division by zero
+4. History of calculations
+
+### Technical Requirements
+- Use Python with Flask framework
+- Store calculation history in memory
+- Provide JSON API responses
+- Include proper error messages
+
+### API Endpoints
+- POST /calculate - Perform calculation
+- GET /history - Get calculation history
+- DELETE /history - Clear history
+
+### Example Usage
+```
+POST /calculate
+{
+    "operation": "add",
+    "a": 5,
+    "b": 3
+}
+
+Response:
+{
+    "result": 8,
+    "expression": "5 + 3 = 8"
+}
+```
