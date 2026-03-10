@@ -1,2 +1,39 @@
-*.pyc
-./data/requirements.txt
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+*.egg
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Backups (system-generated)
+.backups/
+!workspace/.backups
+!workspace/__pycache__
+
+# Generated workspace (all apps created by Infinity)
+# workspace/*
+!workspace/README.md
+
+# Runtime data (logs, checklists, plans)
+# data/*
+!data/.gitkeep
+data/requirements.txt
+
+# OS files
+.DS_Store
+Thumbs.db

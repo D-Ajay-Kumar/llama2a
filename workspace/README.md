@@ -1,12 +1,37 @@
-# Workspace Directory
+## Confetti Effect Generator
 
-This directory is where all generated projects are created by the Coder Agent.
+This project provides a simple web-based application that generates confetti effects when a button is clicked.
 
-**IMPORTANT:** The Coder Agent is sandboxed to this directory and cannot modify:
-- `agents/` - System agent code
-- `core/` - Core modules
-- `main.py` - Entry point
-- `config.py` - Configuration
-- Any files outside this workspace
+### Prerequisites
 
-This isolation protects the Infinity system from being accidentally overwritten by generated code.
+Before you start, ensure you have the following installed:
+- Python 3.x
+- pip (Python package installer)
+
+### Installation Steps
+
+1. Clone the repository to your local machine using:
+    ```bash
+    git clone https://github.com/yourusername/confetti-generator.git
+    ```
+2. Navigate to the project directory:
+    ```bash
+    cd confetti-generator
+    ```
+3. Install the required Python packages using pip:
+    ```bash
+    pip install -r requirements.txt
+    ```
+4. Run the application:
+    ```bash
+    python main.py
+    ```
+
+### How to Use
+
+1. Open your web browser and navigate to `http://localhost:5000`.
+2. Click the button to trigger confetti effects.
+
+### Contributing
+
+Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
