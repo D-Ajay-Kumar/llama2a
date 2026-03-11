@@ -1,235 +1,355 @@
-# Infinity - Multi-Agent AI Development System
+# llama2a 🔗
 
-A modular, hierarchical multi-agent AI development system that runs locally using Ollama LLMs.
+A minimal, zero-dependency Python library for building multi-agent workflows.
 
-## Overview
+**Fluent API** • **Custom Agents** • **Per-Agent Models** • **Event Hooks** • **PyPI Ready**
 
-Infinity is an autonomous development system that:
-- Reads project requirements from a file
-- Creates detailed implementation plans
-- Executes coding tasks automatically
-- Can continuously improve itself (infinity mode)
-
-## Architecture
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                      CONTRACTOR                              │
-│                   (Orchestrator Agent)                       │
-│                                                              │
-│   ┌──────────────────┐     ┌──────────────────┐            │
-│   │   PLANNER        │     │   CODER          │            │
-│   │   Agent          │────▶│   Agent          │            │
-│   │                  │     │                  │            │
-│   │ - Requirements   │     │ - Implements     │            │
-│   │ - Architecture   │     │ - Creates files  │            │
-│   │ - Task planning  │     │ - Modifies code  │            │
-│   └──────────────────┘     └──────────────────┘            │
-│                                                              │
-└─────────────────────────────────────────────────────────────┘
-                              │
-                              ▼
-                    ┌───────────────────┐
-                    │    OLLAMA LLM     │
-                    │ deepseek-coder-v2 │
-                    └───────────────────┘
-```
-
-## Project Structure
-
-```
-infinity/
-├── agents/
-│   ├── __init__.py
-│   ├── contractor.py    # Main orchestrator
-│   ├── planner.py       # Planning agent
-│   └── coder.py         # Coding agent
-├── core/
-│   ├── __init__.py
-│   ├── llm_client.py    # Ollama API client
-│   ├── agent_base.py    # Base agent class
-│   └── task_manager.py  # Task/checklist management
-├── data/
-│   ├── requirements.txt # Your project requirements
-│   ├── checklist.json   # Current task checklist
-│   └── logs/            # Execution logs
-├── config.py            # Configuration
-├── main.py              # Entry point
-└── README.md
-```
-
-## Prerequisites
-
-1. **Ollama** - Install from https://ollama.ai
-2. **Python 3.9+**
-3. **Required model**: `deepseek-coder-v2:16b`
-
-### Install Ollama and Model
-
-```bash
-# Install Ollama (Linux)
-curl -fsSL https://ollama.com/install.sh | sh
-
-# Pull the required model
-ollama pull deepseek-coder-v2:16b
-
-# Start Ollama server
-ollama serve
-```
+---
 
 ## Installation
 
 ```bash
-# Clone or navigate to the project
-cd infinity
-
-# Install Python dependencies
-pip install requests
-
-# Verify Ollama is running
-curl http://localhost:11434/api/tags
+pip install llama2a
 ```
 
-## Usage
-
-### 1. Create Requirements File
-
-Edit `data/requirements.txt` with your project requirements:
-
-```
-# My Project Requirements
-
-Build a web scraper that:
-- Fetches data from URLs
-- Parses HTML content
-- Saves results to JSON
-```
-
-### 2. Run the System
+Or install from source:
 
 ```bash
-# Basic run
-python main.py
-
-# With infinity mode (continuous improvement)
-python main.py --infinity
-
-# With custom requirements file
-python main.py --requirements path/to/requirements.txt
-
-# Verbose output
-python main.py --verbose
+git clone https://github.com/D-Ajay-Kumar/llama2a
+cd llama2a
+pip install -e .
 ```
 
-### 3. Monitor Progress
+## Quick Start
 
-The system will:
-1. Load your requirements
-2. Generate an implementation plan
-3. Execute tasks one by one
-4. Report progress
+```python
+from llama2a import AgentChain
 
-Check `data/checklist.json` for current progress.
+AgentChain() \
+    .requirements("Build a calculator app with add, subtract, multiply, divide") \
+    .model("deepseek-coder-v2:16b") \
+    .output("./calculator") \
+    .run()
+```
+
+That's it. llama2a coordinates multiple AI agents to plan and implement your project.
+
+---
+
+## Core Concepts
+
+### The Default Workflow
+
+llama2a ships with 3 agents that form a complete development pipeline:
+
+| Agent | Role | Responsibility |
+|-------|------|----------------|
+| **Contractor** | Orchestrator | Coordinates the workflow, handles retries, verifies completion |
+| **Planner** | Planning | Breaks requirements into concrete, ordered tasks |
+| **Coder** | Implementation | Writes code to files based on task specifications |
+
+### Fluent API
+
+Configure everything with method chaining:
+
+```python
+AgentChain()
+    .requirements("Your project description")  # What to build
+    .model("llama3:8b")                         # Default model for all agents
+    .configure("planner", model="llama3:70b")   # Planner gets a bigger model
+    .configure("coder", model="deepseek-coder-v2:16b")  # Coder is specialized
+    .output("./my_project")                     # Where to write files
+    .run()
+```
+
+---
 
 ## Configuration
 
-### Environment Variables
+### Per-Agent Models
 
-```bash
-export INFINITY_MODE=true
-export OLLAMA_MODEL=deepseek-coder-v2:16b
-export OLLAMA_URL=http://localhost:11434
-export LOG_LEVEL=DEBUG
-```
-
-### Config File
-
-Create `config.json`:
-
-```json
-{
-    "infinity": false,
-    "project_root": ".",
-    "requirements_file": "data/requirements.txt",
-    "llm": {
-        "model": "deepseek-coder-v2:16b",
-        "base_url": "http://localhost:11434",
-        "temperature": 0.7
-    }
-}
-```
-
-Run with config:
-```bash
-python main.py --config config.json
-```
-
-## Infinity Mode
-
-When `infinity=true`, the system:
-1. Completes all tasks in the checklist
-2. Analyzes the current implementation
-3. Generates improvement suggestions
-4. Creates new tasks for improvements
-5. Repeats indefinitely until stopped
-
-Press `Ctrl+C` to stop gracefully.
-
-## Extending the System
-
-### Adding New Agents
-
-1. Create new agent file in `agents/`:
+Use the right model for each task:
 
 ```python
-from core.agent_base import AgentBase, AgentContext, AgentResult
+AgentChain()
+    .requirements("Build a REST API")
+    .configure("planner", model="llama3:70b")           # Planning: bigger model
+    .configure("coder", model="deepseek-coder-v2:16b")  # Coding: code-focused model
+    .output("./api")
+    .run()
+```
 
-class TesterAgent(AgentBase):
-    def __init__(self, llm_client, ...):
-        super().__init__(
-            name="Tester",
-            role="Test Generator",
-            llm_client=llm_client
-        )
+### Agent Parameters
+
+Pass custom parameters to specific agents:
+
+```python
+AgentChain()
+    .requirements("Build a game")
+    .configure("planner", 
+        model="llama3:70b",
+        max_tasks=20,           # Custom parameter
+        include_tests=True      # Custom parameter
+    )
+    .configure("coder",
+        model="deepseek-coder-v2:16b",
+        style="verbose",        # Custom parameter
+        language="python"       # Custom parameter
+    )
+    .output("./game")
+    .run()
+```
+
+### LLM Configuration
+
+Configure the LLM endpoint:
+
+```python
+from llama2a import ChainConfig
+
+config = ChainConfig(
+    llm_base_url="http://localhost:11434",  # Ollama default
+    default_model="llama3:8b",
+)
+
+llama2a(config)
+    .requirements("Build something")
+    .output("./output")
+    .run()
+```
+
+---
+
+## Custom Agents
+
+### Function-Based Agents
+
+The simplest way to add an agent:
+
+```python
+from llama2a import AgentChain, agent, AgentContext, AgentResult
+
+@agent(name="reviewer", role="Code Reviewer")
+def review_code(context: AgentContext, llm) -> AgentResult:
+    code = context.get("code", "")
     
+    response = llm.generate(
+        "Review this code for issues:\n\n" + code,
+        model="llama3:8b"
+    )
+    
+    return AgentResult.ok({"review": response})
+
+
+# Use it
+AgentChain()
+    .requirements("Build a CLI tool")
+    .register("reviewer", review_code)  # Add to this chain
+    .output("./cli")
+    .run()
+```
+
+### Class-Based Agents
+
+For more complex agents with state:
+
+```python
+from llama2a import Agent, agent, AgentContext, AgentResult
+
+@agent(name="tester", role="Test Writer")
+class TesterAgent(Agent):
     def execute(self, context: AgentContext) -> AgentResult:
-        # Implementation
-        pass
+        code_files = context.get("files", [])
+        
+        for file in code_files:
+            test_code = self._llm.generate(
+                f"Write tests for:\n{file['content']}",
+                model=self._config.get("model", "llama3:8b")
+            )
+            # Write test file...
+        
+        return AgentResult.ok({"tests_created": len(code_files)})
 ```
 
-2. Register in `agents/__init__.py`
-3. Add to Contractor's agent registry
+### Custom Orchestrator
 
-### Modifying LLM Prompts
+Replace the entire workflow:
 
-Each agent has a `SYSTEM_PROMPT` that can be customized for better results.
+```python
+from llama2a import Orchestrator, orchestrator, AgentContext, AgentResult
 
-## Troubleshooting
+@orchestrator(name="my_workflow", role="Custom Pipeline")
+class MyOrchestrator(Orchestrator):
+    def execute(self, context: AgentContext) -> AgentResult:
+        # Phase 1: Your planning logic
+        plan_result = self.invoke_agent("planner", context)
+        
+        # Phase 2: Your implementation logic
+        for task in plan_result.data.get("tasks", []):
+            self.invoke_agent("coder", AgentContext(
+                task=task["description"],
+                inputs=task
+            ))
+        
+        # Phase 3: Your custom phase
+        if self.get_agent("tester"):
+            self.invoke_agent("tester", context)
+        
+        return AgentResult.ok({"status": "complete"})
 
-### Ollama Connection Error
+
+# Use it
+AgentChain()
+    .requirements("Build something")
+    .orchestrator(MyOrchestrator)
+    .output("./output")
+    .run()
 ```
-Make sure Ollama is running:
-ollama serve
+
+---
+
+## Events & Callbacks
+
+Monitor progress with event hooks:
+
+```python
+from llama2a import AgentChain, Event
+
+def on_progress(event_type, data):
+    print(f"[{event_type}] {data.get('message', '')}")
+
+def on_task_complete(event_type, data):
+    task = data.get("task", {})
+    print(f"✓ Completed: {task.get('name')}")
+
+AgentChain()
+    .requirements("Build an app")
+    .on(Event.PROGRESS, on_progress)
+    .on(Event.TASK_COMPLETE, on_task_complete)
+    .on(Event.AGENT_ERROR, lambda e, d: print(f"Error: {d}"))
+    .output("./app")
+    .run()
 ```
 
-### Model Not Found
+### Available Events
+
+| Event | Trigger |
+|-------|---------|
+| `Event.CHAIN_START` | Chain execution begins |
+| `Event.CHAIN_COMPLETE` | Chain execution finishes |
+| `Event.AGENT_START` | An agent starts executing |
+| `Event.AGENT_COMPLETE` | An agent finishes |
+| `Event.AGENT_ERROR` | An agent encounters an error |
+| `Event.TASK_START` | A task begins |
+| `Event.TASK_COMPLETE` | A task completes |
+| `Event.TASK_FAILED` | A task fails |
+| `Event.PROGRESS` | General progress update |
+
+---
+
+## CLI Usage
+
+llama2a includes a command-line interface:
+
+```bash
+# Basic usage
+llama2a "Build a todo app with Flask" --output ./todo-app
+
+# With specific model
+llama2a "Build a calculator" --model deepseek-coder-v2:16b --output ./calc
+
+# Verbose output
+llama2a "Build a game" --output ./game --verbose
 ```
-Pull the required model:
-ollama pull deepseek-coder-v2:16b
+
+---
+
+## API Reference
+
+### llama2a
+
+The main entry point for building chains.
+
+```python
+class llama2a:
+    def requirements(self, text: str) -> llama2a
+    def model(self, name: str) -> llama2a
+    def configure(self, agent_name: str, **kwargs) -> llama2a
+    def output(self, directory: str) -> llama2a
+    def orchestrator(self, cls: Type[Orchestrator]) -> llama2a
+    def register(self, name: str, agent: Agent | Callable) -> llama2a
+    def on(self, event: Event, handler: Callable) -> llama2a
+    def run(self) -> AgentResult
 ```
 
-### Task Failures
-Check `data/logs/` for detailed error logs.
+### AgentContext
 
-## State Persistence
+Data passed to agents:
 
-The system persists:
-- Current checklist (`data/checklist.json`)
-- Task logs (`data/logs/`)
-- Generated plans (`data/project_plan.md`)
+```python
+class AgentContext:
+    task: str          # Current task description
+    inputs: dict       # Input data from previous agents
+    workspace: str     # Output directory path
+    
+    def get(self, key: str, default=None) -> Any
+```
 
-If the system restarts, it resumes from the saved state.
+### AgentResult
+
+Return value from agents:
+
+```python
+class AgentResult:
+    success: bool      # Whether execution succeeded
+    data: dict         # Output data
+    error: str | None  # Error message if failed
+    
+    @classmethod
+    def ok(cls, data: dict) -> AgentResult
+    
+    @classmethod
+    def fail(cls, error: str) -> AgentResult
+```
+
+---
+
+## Requirements
+
+- **Python**: 3.9+
+- **LLM Backend**: Ollama running at `localhost:11434` (configurable)
+- **Dependencies**: None (stdlib only!)
+
+---
+
+## Examples
+
+See the [examples/](./examples) directory:
+
+- [minimal.py](./examples/minimal.py) - Basic usage
+- [multi_model.py](./examples/multi_model.py) - Different models per agent
+- [custom_agent.py](./examples/custom_agent.py) - Creating custom agents
+- [custom_orchestrator.py](./examples/custom_orchestrator.py) - Custom workflow
+
+---
 
 ## License
 
-MIT License
+MIT License - see [LICENSE](./LICENSE)
+
+---
+
+## Contributing
+
+Contributions welcome! Please read our contributing guidelines first.
+
+```bash
+# Development install
+pip install -e ".[dev]"
+
+# Run tests
+pytest
+
+# Format code
+black src/
+```
